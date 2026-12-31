@@ -41,6 +41,31 @@ small{display:block;color:var(--soft);font-size:.8rem}
 select{display:block;width:100%;margin:0 0 10px;padding:14px;border-radius:10px;border:1px solid #34508f;background:#061030;color:#fff;font:inherit}
 .termo{max-height:180px;overflow:auto;border:1px solid #34508f;border-radius:10px;padding:12px;margin:8px 0;font-size:.9rem}.termo p{margin-top:8px}
 .ok{display:flex;gap:10px;margin:10px 0}.ok input{width:auto;margin:0}[hidden]{display:none}
+#fixo{display:none}
+#form-reserva{scroll-margin-top:12px}
+input,select{min-height:52px;font-size:16px}input[type=date]{-webkit-appearance:none;appearance:none}
+.ok{align-items:center;min-height:44px}.ok input{width:22px;min-height:22px;flex:none}
+@media(max-width:700px){
+main{padding:0 14px}
+h1{font-size:2.6rem;text-align:center}
+.hero{display:flex;flex-direction:column;gap:18px;padding-top:18px}
+.hero>div,.hero figure{width:100%}
+.hero p{text-align:center;font-size:1.25rem}
+.hero .btn{max-width:none}
+.hero figure img{height:340px;object-fit:cover;object-position:50% 85%}
+.hero .script{margin:14px 40px 0}
+h2{font-size:1.9rem}
+section{margin-top:32px}
+.panel{padding:18px;margin-top:28px;border-radius:18px}
+.row{grid-template-columns:1fr}
+.games{grid-auto-columns:132px;scroll-snap-type:x mandatory}.games div{height:172px;font-size:1.35rem;scroll-snap-align:start}
+.steps{gap:16px}.steps div{display:grid;grid-template-columns:52px 1fr;column-gap:14px;text-align:left}
+.steps span{grid-row:span 2;width:52px;height:52px;margin:0}
+#form-reserva{order:-1}
+footer{padding-bottom:100px}
+#fixo{display:block;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom,0px));width:auto;max-width:none;background:#0b5ed7;z-index:5}
+#fixo.some{display:none}
+}
 </style>
 </head>
 <body>
@@ -74,7 +99,7 @@ select{display:block;width:100%;margin:0 0 10px;padding:14px;border-radius:10px;
 </section>
 <section class="row" id="reservar">
 <div><img src="img/play.jpg" alt="Amigos jogando videogame na sala"><div class="script" style="margin-top:20px">Transforme seu tempo livre em momentos inesquecíveis!</div></div>
-<div class="panel" style="margin:0">
+<div class="panel" id="form-reserva" style="margin:0">
 <form id="f1">
 <h2>Reserve agora!</h2>
 <p style="margin:8px 0 14px">Atendemos somente Araçatuba.</p>
@@ -108,6 +133,7 @@ select{display:block;width:100%;margin:0 0 10px;padding:14px;border-radius:10px;
 </section>
 <footer>Suporte durante a semana · Atendimento confiável · Araçatuba</footer>
 </main>
+<a id="fixo" class="btn" href="#form-reserva">Reservar por R$ 500 a semana</a>
 <script src="app.js"></script>
 </body>
 </html>

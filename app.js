@@ -1,7 +1,7 @@
 const URL_DB='https://iuljgalvatzmjhbjmxsc.supabase.co';
 const KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Iml1bGpnYWx2YXR6bWpoYmpteHNjIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTg2ODE2NTgsImV4cCI6MjExNDI1NzY1OH0.L484_b2_2JmF1RdFpQlPgw5oz_kpfZQTeaoaeAGOWg0'; // chave pública (anon)
 const H={apikey:KEY,Authorization:'Bearer '+KEY};
-const HORAS=[9,12,15,18,20], DIA=864e5;
+const HORAS=[9,10,11,12,13,14,15,16,17,18,19], DIA=864e5;
 const $=id=>document.getElementById(id);
 let lead, agenda;
 
@@ -30,7 +30,7 @@ function proximo(){
 function horarios(){
   const d=$('data').value;
   const ops=d?HORAS.filter(h=>livre(momento(d,h))):[];
-  $('hora').innerHTML=ops.length?ops.map(h=>`<option value="${h}">${h}h</option>`).join(''):'<option value="">Sem horário nesta data</option>';
+  $('hora').innerHTML=ops.length?ops.map(h=>`<option value="${h}">${h}:00</option>`).join(''):'<option value="">Sem horário nesta data</option>';
 }
 async function carregar(){
   agenda=await rpc('disponibilidade');
@@ -57,6 +57,7 @@ envio('f1',async()=>{
   lead=await rpc('salvar_lead',{p_nome:$('nome').value,p_whatsapp:$('zap').value,p_bairro:$('bairro').value});
   await carregar();
   $('f1').hidden=true; $('f2').hidden=false; $('msg').textContent='';
+  $('f2').scrollIntoView({behavior:'smooth'});
 });
 envio('f2',async()=>{
   const arq=$('doc').files[0];
@@ -68,3 +69,6 @@ envio('f2',async()=>{
   $('f2').hidden=true;
   $('msg').textContent=`Pedido recebido! Entrega solicitada para ${texto(Date.parse(s))}. Vamos confirmar pelo seu WhatsApp.`;
 });
+
+// botão fixo no celular: some quando o formulário está na tela
+new IntersectionObserver(([e])=>$('fixo').classList.toggle('some',e.isIntersecting)).observe($('form-reserva'));

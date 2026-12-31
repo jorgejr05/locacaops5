@@ -72,3 +72,13 @@ envio('f2',async()=>{
 
 // botão fixo no celular: some quando o formulário está na tela
 new IntersectionObserver(([e])=>$('fixo').classList.toggle('some',e.isIntersecting)).observe($('form-reserva'));
+
+// máscara do WhatsApp: (18) 99999-9999
+$('zap').inputMode='numeric';
+$('zap').oninput=e=>{
+  let n=e.target.value.replace(/\D/g,'');
+  if(n.length>=13&&n.startsWith('55')) n=n.slice(2); // número colado com +55
+  n=n.slice(0,11);
+  e.target.value=n.length>7?`(${n.slice(0,2)}) ${n.slice(2,7)}-${n.slice(7)}`:n.length>2?`(${n.slice(0,2)}) ${n.slice(2)}`:n?`(${n}`:'';
+  e.target.setCustomValidity(!n||/^[1-9]{2}9\d{8}$/.test(n)?'':'Digite o celular com DDD: (18) 99999-9999');
+};

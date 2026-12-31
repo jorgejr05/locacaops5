@@ -1,0 +1,19 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Painel | Aluguel PS5</title>
+<style>
+*{box-sizing:border-box;margin:0}body{background:#030718;color:#fff;font:16px/1.45 system-ui,sans-serif;max-width:720px;margin:auto;padding:16px}
+h1,h2{margin:12px 0}[hidden]{display:none!important}
+input,select,button{font:inherit;min-height:46px;border-radius:10px;border:1px solid #34508f;background:#061030;color:#fff;padding:10px 14px}
+form input{display:block;width:100%;margin-bottom:10px}button{cursor:pointer;background:#0b5ed7}
+.card{border:1px solid #1e8fff;border-radius:14px;background:#0a1740;padding:14px;margin-bottom:12px}
+.acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}a{color:#6db8ff}.sec{background:#061030}
+</style></head><body>
+<form id="login"><h1>Painel</h1><input id="email" type="email" placeholder="E-mail" autocomplete="username" required><input id="senha" type="password" placeholder="Senha" autocomplete="current-password" required><button>Entrar</button></form>
+<main id="painel" hidden>
+<h1>Painel de locações</h1><p id="resumo"></p>
+<div class="acoes"><button id="atualizar">Atualizar</button><button id="sair" class="sec">Sair</button><label>Consoles <input id="total" type="number" min="0" style="width:80px"></label></div>
+<div class="acoes"><select id="filtro"><option value="abertas">Em aberto</option><option value="todas">Todas</option><option value="leads">Contatos sem reserva</option></select></div>
+<div id="lista" style="margin-top:12px"></div>
+<form id="manual" class="card"><h2>Registrar locação manual</h2><input id="mnome" placeholder="Nome" required><input id="mzap" type="tel" placeholder="WhatsApp com DDD" pattern=".{10,}" required><input id="mdata" type="datetime-local" required><button>Registrar</button></form>
+</main>
+<p id="msg" role="alert"></p>
+<script src="admin.js"></script></body></html>
